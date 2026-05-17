@@ -1,0 +1,14 @@
+{
+  "name": "mr-anderson",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-only Codex session observability and JSONL tailing parser.",
+  "scripts": {
+    "dev": "node src/server/dashboard-server.js",
+    "inspect:latest": "node src/cli/inspect-latest-session.js",
+    "inspect:session": "node src/cli/inspect-session.js",
+    "watch:sessions": "node src/cli/watch-sessions.js",
+    "test": "NODE_ENV=test node --test"
+  }
+}

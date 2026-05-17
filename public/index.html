@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>mr-anderson</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main class="shell-frame">
+      <header class="top-bar">
+        <div class="top-bar-lead">
+          <button
+            id="toggle-session-rail"
+            class="rail-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="session-rail"
+            aria-label="Toggle sessions"
+          >
+            <span class="rail-toggle-bars" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+          <div class="brand-block">
+            <p class="eyebrow">mr-anderson // local codex observability</p>
+          </div>
+        </div>
+        <div class="status-strip">
+          <span id="connection-state" class="pill">booting</span>
+          <span id="refresh-stamp" class="meta-text">not refreshed yet</span>
+        </div>
+      </header>
+
+      <button
+        id="session-rail-backdrop"
+        class="session-rail-backdrop"
+        type="button"
+        aria-label="Close sessions"
+      ></button>
+
+      <aside id="session-rail" class="session-rail">
+        <div class="panel-head">
+          <h2>Sessions</h2>
+          <div class="session-rail-actions">
+            <button id="reload-sessions" class="ghost-button" type="button">refresh</button>
+            <button
+              id="close-session-rail"
+              class="ghost-button"
+              type="button"
+              aria-label="Close sessions"
+            >
+              close
+            </button>
+          </div>
+        </div>
+
+        <div class="session-controls">
+          <form id="session-search-form" class="session-search-form" role="search">
+            <label class="label" for="session-search">Search sessions</label>
+            <input
+              id="session-search"
+              class="session-search-input"
+              type="text"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="filter by summary, path, status"
+            />
+          </form>
+        </div>
+
+        <div class="session-list-shell">
+          <ol id="session-list" class="session-list"></ol>
+        </div>
+
+        <div id="session-more-shell" class="session-more-shell" hidden>
+          <button
+            id="show-more-sessions"
+            class="ghost-button session-show-more"
+            type="button"
+          >
+            show more
+          </button>
+        </div>
+      </aside>
+
+      <section class="dashboard-grid">
+        <section class="timeline-panel">
+          <div class="panel-head">
+            <h2 id="timeline-title">Session Tape</h2>
+            <span id="selected-path" class="meta-text mono"></span>
+          </div>
+
+          <section class="architecture-shell">
+            <div class="architecture-head">
+              <p class="label">Architecture Map</p>
+              <span id="architecture-root" class="meta-text mono">no graph loaded</span>
+            </div>
+            <div id="architecture-map" class="architecture-map"></div>
+          </section>
+
+          <ol id="timeline-list" class="timeline-list"></ol>
+          <div id="timeline-more-shell" class="timeline-more-shell" hidden>
+            <button id="show-more-timeline" class="ghost-button" type="button">
+              show more
+            </button>
+          </div>
+        </section>
+
+        <aside class="insight-panel">
+          <div class="panel-head">
+            <h2>Session Insights</h2>
+            <div class="impact-actions">
+              <span id="session-status" class="meta-text mono">unknown</span>
+              <button id="refresh-insights" class="ghost-button" type="button">
+                refresh
+              </button>
+            </div>
+          </div>
+
+          <section class="metric-stack">
+            <article class="metric-block">
+              <p class="label">Work Narrative</p>
+              <h3 id="session-insights-headline" class="insight-headline">No session selected.</h3>
+              <div id="session-insights-overview" class="insight-copy">
+                Select a session to generate a delivery timeline and quality, coverage, cost, and time insights.
+              </div>
+            </article>
+
+            <article class="metric-block">
+              <p class="label">Quality / Cost / Coverage / Time</p>
+              <div id="session-insights-dimensions" class="insight-dimensions"></div>
+            </article>
+
+            <article class="metric-block">
+              <p class="label">Next Steps</p>
+              <div id="session-insights-actions" class="insight-actions-list"></div>
+              <pre
+                id="session-action-output"
+                class="session-action-output"
+                tabindex="-1"
+              ></pre>
+            </article>
+
+            <article class="metric-block">
+              <p class="label">Timeline of Changes</p>
+              <ol id="session-insights-timeline" class="insight-timeline"></ol>
+            </article>
+
+            <article class="metric-block">
+              <p class="label">Session Metrics</p>
+              <p id="session-summary" class="session-summary-copy">
+                No session selected.
+              </p>
+            </article>
+
+            <article class="metric-block">
+              <p class="label">Delivery</p>
+              <div id="delivery-lines" class="metric-lines"></div>
+            </article>
+
+            <article class="metric-block">
+              <p class="label">Efficiency</p>
+              <div id="efficiency-lines" class="metric-lines"></div>
+            </article>
+
+            <article class="metric-block">
+              <p class="label">Cost</p>
+              <div id="cost-lines" class="metric-lines"></div>
+            </article>
+
+            <article class="metric-block">
+              <p class="label">Annotations</p>
+              <ol id="annotation-list" class="annotation-list"></ol>
+            </article>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
